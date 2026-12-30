@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="split">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韩松均 | Songjun Han — Academic Homepage</title>
+  <meta name="description" content="Songjun Han (韩松均) — Ph.D. Student, College of Future Information Technology, Fudan University. Research on RIS-aided communications, mixed-resolution quantization, continuous APS recovery, and signal processing.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================
+       PRISM Design Tokens
+    =========================== */
+    :root,
+    html[data-theme="light"] {
+      --seam-x: 500px;
+
+      --bg-page: #ffffff;
+      --bg-nav: rgba(255, 255, 255, 0.92);
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f6f9;
+      --bg-footer: #f8fafc;
+      --bg-pill-active: #f4efe6;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-hairline: #e2e8f0;
+      --card-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.04);
+      --card-shadow-hover: 0 10px 26px -10px rgba(15, 23, 42, 0.08);
+      --accent: #9e7332;
+      --accent-soft: rgba(158, 115, 50, 0.11);
+      --accent-hover-border: rgba(158, 115, 50, 0.42);
+      --badge-bg: #f1f5f9;
+      --badge-text: #334155;
+
+      /* Highlight tokens (Light) */
+      --hl-gold-bg: rgba(158, 115, 50, 0.08);
+      --hl-gold-border: #9e7332;
+      --hl-gold-badge-bg: rgba(158, 115, 50, 0.16);
+      --hl-gold-badge-text: #855e24;
+
+      --hl-ice-bg: rgba(51, 92, 129, 0.07);
+      --hl-ice-border: #335c81;
+      --hl-ice-badge-bg: rgba(51, 92, 129, 0.13);
+      --hl-ice-badge-text: #274866;
+
+      --hl-champ-bg: rgba(158, 115, 50, 0.05);
+      --hl-champ-badge-border: rgba(158, 115, 50, 0.48);
+
+      --thumb-canvas: #ffffff;
+      --thumb-border: #e2e8f0;
+
+      --font-serif: 'Noto Serif SC', 'Lora', Georgia, serif;
+      --font-sans: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[lang="en"] {
+      --font-serif: 'Lora', 'Noto Serif SC', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-nav: rgba(11, 17, 32, 0.92);
+      --bg-card: #111a2e;
+      --bg-subtle: #16223a;
+      --bg-footer: #080d1a;
+      --bg-pill-active: rgba(212, 168, 93, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-hairline: #1e293b;
+      --card-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.42);
+      --card-shadow-hover: 0 12px 30px -10px rgba(0, 0, 0, 0.58);
+      --accent: #d4a85d;
+      --accent-soft: rgba(212, 168, 93, 0.16);
+      --accent-hover-border: rgba(212, 168, 93, 0.45);
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+
+      /* Highlight tokens (Dark) */
+      --hl-gold-bg: rgba(212, 168, 93, 0.10);
+      --hl-gold-border: #d4a85d;
+      --hl-gold-badge-bg: rgba(212, 168, 93, 0.22);
+      --hl-gold-badge-text: #f0cf8f;
+
+      --hl-ice-bg: rgba(122, 162, 196, 0.09);
+      --hl-ice-border: #7aa2c4;
+      --hl-ice-badge-bg: rgba(122, 162, 196, 0.18);
+      --hl-ice-badge-text: #bdd6eb;
+
+      --hl-champ-bg: rgba(212, 168, 93, 0.06);
+      --hl-champ-badge-border: rgba(212, 168, 93, 0.55);
+
+      --thumb-canvas: #f8fafc;
+      --thumb-border: rgba(148, 163, 184, 0.24);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: clip;
+      line-height: 1.65;
+    }
+
+    button {
+      font-family: inherit;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .font-serif {
+      font-family: var(--font-serif);
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ===========================
+       Shared Centered Shell & 2-Column Grid
+    =========================== */
+    .page-shell {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+
+    .prism-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .prism-grid {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        column-gap: 96px;
+        align-items: start;
+      }
+    }
+
+    /* ===========================
+       Overlap-Proof Diagonal Split-Tone Backdrop
+    =========================== */
+    #split-backdrop {
+      display: none;
+    }
+
+    html[data-theme="split"] body {
+      background-color: #0b1120;
+    }
+
+    @media (min-width: 1024px) {
+      html[data-theme="split"] body {
+        background-color: #ffffff;
+      }
+
+      html[data-theme="split"] #split-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .split-navy-layer {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 52% 45% at 92% 6%, #13213e 0%, transparent 65%),
+          #0b1120;
+        clip-path: polygon(
+          calc(var(--seam-x) - 18px) 0%,
+          100% 0%,
+          100% 100%,
+          calc(var(--seam-x) - 72px) 100%
+        );
+      }
+
+      .split-edge-sheen {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(212, 168, 93, 0.34) 0%,
+          rgba(148, 163, 184, 0.16) 50%,
+          rgba(212, 168, 93, 0.20) 100%
+        );
+        clip-path: polygon(
+          calc(var(--seam-x) - 19px) 0%,
+          calc(var(--seam-x) - 17px) 0%,
+          calc(var(--seam-x) - 71px) 100%,
+          calc(var(--seam-x) - 73px) 100%
+        );
+      }
+    }
+
+    header,
+    main,
+    footer {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===========================
+       Scoped Dark Tokens for Right Column & Footer-Right (Split Mode)
+    =========================== */
+    html[data-theme="split"] #mainContentArea,
+    html[data-theme="split"] #footerRight {
+      --bg-card: #111a2e;
+      --bg-subtle: #16223a;
+      --bg-pill-active: rgba(212, 168, 93, 0.16);
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-hairline: #1e293b;
+      --card-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.42);
+      --card-shadow-hover: 0 12px 30px -10px rgba(0, 0, 0, 0.58);
+      --accent: #d4a85d;
+      --accent-soft: rgba(212, 168, 93, 0.16);
+      --accent-hover-border: rgba(212, 168, 93, 0.45);
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+
+      --hl-gold-bg: rgba(212, 168, 93, 0.10);
+      --hl-gold-border: #d4a85d;
+      --hl-gold-badge-bg: rgba(212, 168, 93, 0.22);
+      --hl-gold-badge-text: #f0cf8f;
+
+      --hl-ice-bg: rgba(122, 162, 196, 0.09);
+      --hl-ice-border: #7aa2c4;
+      --hl-ice-badge-bg: rgba(122, 162, 196, 0.18);
+      --hl-ice-badge-text: #bdd6eb;
+
+      --hl-champ-bg: rgba(212, 168, 93, 0.06);
+      --hl-champ-badge-border: rgba(212, 168, 93, 0.55);
+
+      --thumb-canvas: #f8fafc;
+      --thumb-border: rgba(148, 163, 184, 0.24);
+
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 1024px) {
+      html[data-theme="split"] #navRightGroup {
+        --bg-card: #111a2e;
+        --bg-subtle: #16223a;
+        --bg-pill-active: rgba(212, 168, 93, 0.16);
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border-hairline: #1e293b;
+        --accent: #e2bd78;
+        --accent-soft: rgba(212, 168, 93, 0.18);
+      }
+
+      /* Strictly keep left sidebar & left footer crisp dark-on-white */
+      html[data-theme="split"] #sidebarAside,
+      html[data-theme="split"] #footerLeft,
+      html[data-theme="split"] #navBrandCol {
+        --bg-card: #ffffff;
+        --bg-subtle: #f4f6f9;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-hairline: #e2e8f0;
+        --accent: #9e7332;
+        --accent-soft: rgba(158, 115, 50, 0.11);
+        color: var(--text-primary);
+      }
+    }
+
+    /* Mobile Split Mode */
+    @media (max-width: 1023px) {
+      html[data-theme="split"] #topHeader {
+        background-color: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      html[data-theme="split"] #sidebarAside {
+        background-color: #ffffff;
+        color: #0f172a;
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+        padding: 2rem 1.5rem 2.5rem 1.5rem;
+        width: calc(100% + 3rem);
+        max-width: none;
+        border-bottom-left-radius: 28px;
+        border-bottom-right-radius: 28px;
+        --bg-card: #ffffff;
+        --bg-subtle: #f4f6f9;
+        --text-primary: #0f172a;
+        --text-secondary: #475569;
+        --text-muted: #64748b;
+        --border-hairline: #e2e8f0;
+        --accent: #9e7332;
+        --accent-soft: rgba(158, 115, 50, 0.11);
+      }
+
+      html[data-theme="split"] #siteFooter {
+        --bg-card: #111a2e;
+        --text-primary: #f1f5f9;
+        --text-muted: #94a3b8;
+        --border-hairline: #1e293b;
+        --accent: #d4a85d;
+        --accent-soft: rgba(212, 168, 93, 0.16);
+        background-color: #080d1a;
+        border-top: 1px solid #1e293b;
+        color: #f1f5f9;
+      }
+    }
+
+    @media (min-width: 640px) and (max-width: 1023px) {
+      html[data-theme="split"] #sidebarAside {
+        margin-left: -2rem;
+        margin-right: -2rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
+        width: calc(100% + 4rem);
+      }
+    }
+
+    /* ===========================
+       Navbar
+    =========================== */
+    .prism-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease, background-color 0.25s ease;
+    }
+
+    .prism-nav.scrolled {
+      border-bottom-color: var(--border-hairline);
+    }
+
+    @media (min-width: 1024px) {
+      html[data-theme="split"] .prism-nav {
+        background-color: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border-bottom: none;
+      }
+
+      html[data-theme="split"] .prism-nav.scrolled #navRightGroup {
+        background-color: rgba(11, 17, 32, 0.88);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(30, 41, 59, 0.9);
+        border-radius: 0.8rem;
+        padding: 0.36rem 0.6rem;
+        box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+      }
+
+      html[data-theme="split"] .prism-nav.scrolled #navBrandCol {
+        background-color: transparent;
+      }
+    }
+
+    .nav-shell {
+      min-height: 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      gap: 0.5rem;
+    }
+
+    .nav-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-shell {
+        height: 68px;
+        flex-direction: row;
+        align-items: center;
+        padding-top: 0;
+        padding-bottom: 0;
+        gap: 0;
+      }
+
+      .nav-top-row {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        column-gap: 96px;
+        align-items: center;
+      }
+    }
+
+    #navBrandCol {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .brand-btn {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text-primary);
+      transition: color 0.18s ease;
+    }
+
+    .brand-btn:hover {
+      color: var(--accent);
+    }
+
+    .brand-sub {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (min-width: 480px) {
+      .brand-sub {
+        display: inline;
+      }
+    }
+
+    #navRightGroup {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 1024px) {
+      #navRightGroup {
+        justify-content: space-between;
+      }
+    }
+
+    .nav-tabs-desktop {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-tabs-desktop {
+        display: inline-flex;
+      }
+    }
+
+    .nav-tabs-mobile {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding-bottom: 0.15rem;
+    }
+
+    @media (min-width: 768px) {
+      .nav-tabs-mobile {
+        display: none;
+      }
+    }
+
+    .nav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .nav-tab {
+      color: var(--text-muted);
+      padding: 0.4rem 0.78rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background-color: var(--bg-pill-active);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .theme-seg-group {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      font-size: 11.5px;
+    }
+
+    .theme-seg-btn {
+      color: var(--text-muted);
+      padding: 0.26rem 0.5rem;
+      border-radius: 0.375rem;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .theme-seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-seg-btn.active {
+      background-color: var(--bg-pill-active);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Language Dropdown */
+    .lang-wrapper {
+      position: relative;
+    }
+
+    .lang-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.62rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 500;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .lang-trigger:hover {
+      border-color: var(--accent-hover-border);
+      color: var(--text-primary);
+    }
+
+    .lang-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 0.45rem);
+      width: 224px;
+      padding: 0.4rem;
+      border-radius: 0.75rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.24);
+      z-index: 60;
+      display: none;
+    }
+
+    .lang-menu.open {
+      display: block;
+      animation: fadeUp 0.16s ease;
+    }
+
+    .lang-menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      padding: 0.22rem;
+    }
+
+    .lang-opt-btn {
+      flex: 1;
+      text-align: left;
+      padding: 0.4rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-opt-btn:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .lang-opt-btn.active {
+      background-color: var(--bg-pill-active);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .lang-copy-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 0.4rem;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .lang-copy-btn:hover {
+      border-color: var(--accent-hover-border);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* ===========================
+       Main Layout & Sidebar
+    =========================== */
+    main.page-main {
+      flex: 1;
+      padding-top: 1.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      main.page-main {
+        padding-top: 2.5rem;
+        padding-bottom: 5.5rem;
+      }
+    }
+
+    #sidebarAside {
+      width: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      #sidebarAside {
+        position: sticky;
+        top: 96px;
+      }
+    }
+
+    .sidebar-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 1023px) {
+      .sidebar-header-flex {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .sidebar-header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .avatar-frame {
+      width: 176px;
+      height: 176px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1b2a44 0%, #0f172a 60%, #2a2117 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.28);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1023px) and (min-width: 480px) {
+      .avatar-frame {
+        width: 120px;
+        height: 120px;
+      }
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .profile-name-block {
+      margin-top: 1.35rem;
+    }
+
+    @media (max-width: 1023px) and (min-width: 480px) {
+      .profile-name-block {
+        margin-top: 0;
+      }
+    }
+
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .profile-alt-name {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      font-weight: 400;
+    }
+
+    .profile-role {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 0.55rem;
+      line-height: 1.45;
+    }
+
+    .profile-inst {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+      line-height: 1.45;
+    }
+
+    .sidebar-divider {
+      width: 100%;
+      height: 1px;
+      background-color: var(--border-hairline);
+      margin: 1.25rem 0;
+    }
+
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.815rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .contact-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .contact-item a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .inline-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.35rem;
+      padding: 0.12rem 0.28rem;
+      border-radius: 0.3rem;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      vertical-align: middle;
+      transition: all 0.15s ease;
+    }
+
+    .inline-copy-btn:hover {
+      border-color: var(--accent-hover-border);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .sidebar-wrap {
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .prism-inset {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.85rem;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .interests-card {
+      width: 100%;
+      margin-top: 1.25rem;
+      padding: 1rem 1.05rem;
+    }
+
+    .interests-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 0.65rem 0;
+    }
+
+    .interests-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .interests-list li {
+      font-size: 0.815rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.48rem;
+      line-height: 1.45;
+    }
+
+    .interest-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    /* ===========================
+       Main Content Typography & Cards
+    =========================== */
+    #mainContentArea {
+      min-width: 0;
+    }
+
+    .view-panel {
+      display: none;
+      animation: fadeUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-block + .section-block {
+      margin-top: 2.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .section-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0.25rem 0 0 0;
+    }
+
+    .prism-link,
+    .accent-link {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease;
+    }
+
+    .prism-link:hover,
+    .accent-link:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    .prism-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 0.9rem;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.22s ease, background-color 0.25s ease, box-shadow 0.22s ease;
+    }
+
+    .prism-card:hover {
+      border-color: var(--accent-hover-border);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    /* Bio Card */
+    .bio-card {
+      padding: 1.5rem 1.65rem;
+    }
+
+    .bio-prose {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .bio-prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* 4-Card Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-card {
+      padding: 1.1rem 1.15rem;
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-top: 0.15rem;
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ===========================
+       Publications Controls & Cards
+    =========================== */
+    .pub-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 2.3rem 0.65rem 2.55rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.48rem;
+    }
+
+    .filter-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-muted);
+      padding: 0.34rem 0.76rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-hover-border);
+    }
+
+    .filter-btn.active {
+      background-color: var(--bg-pill-active);
+      border-color: var(--accent-hover-border);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .pub-legend {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .pub-card {
+      padding: 1.25rem 1.35rem;
+    }
+
+    .pub-card-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 768px) {
+      .pub-card-inner {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 1.3rem;
+      }
+    }
+
+    .pub-thumb-btn {
+      position: relative;
+      width: 100%;
+      height: 158px;
+      border-radius: 0.65rem;
+      background-color: var(--thumb-canvas);
+      border: 1px solid var(--thumb-border);
+      padding: 0.45rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    @media (min-width: 768px) {
+      .pub-thumb-btn {
+        width: 196px;
+        height: 144px;
+      }
+    }
+
+    .pub-thumb-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.25);
+    }
+
+    .pub-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .pub-thumb-btn:hover img {
+      transform: scale(1.03);
+    }
+
+    .pub-thumb-zoom {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background-color: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.78;
+      transition: opacity 0.18s ease, background-color 0.18s ease;
+    }
+
+    .pub-thumb-btn:hover .pub-thumb-zoom {
+      opacity: 1;
+      background-color: #9e7332;
+    }
+
+    .pub-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.38rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.52rem;
+      border-radius: 0.375rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-neutral {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .badge-gold {
+      background-color: var(--hl-gold-badge-bg);
+      color: var(--hl-gold-badge-text);
+    }
+
+    .badge-ice {
+      background-color: var(--hl-ice-badge-bg);
+      color: var(--hl-ice-badge-text);
+    }
+
+    .badge-champ {
+      background-color: var(--hl-champ-bg);
+      border: 1px solid var(--hl-champ-badge-border);
+      color: var(--accent);
+    }
+
+    .pub-title {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .pub-authors {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin: 0.38rem 0 0 0;
+      line-height: 1.5;
+    }
+
+    .author-me {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--accent-hover-border);
+      text-underline-offset: 3px;
+    }
+
+    .pub-venue {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 0.24rem 0 0 0;
+      line-height: 1.45;
+    }
+
+    .pub-summary {
+      font-size: 0.835rem;
+      color: var(--text-secondary);
+      margin: 0.65rem 0 0 0;
+      padding-left: 0.7rem;
+      border-left: 2px solid var(--accent-hover-border);
+      line-height: 1.6;
+    }
+
+    .pub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .action-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.3rem 0.66rem;
+      border-radius: 0.48rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+    }
+
+    .action-chip:hover {
+      border-color: var(--accent-hover-border);
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .action-chip.active-toggle {
+      border-color: var(--accent-hover-border);
+      color: var(--accent);
+      background-color: var(--bg-pill-active);
+    }
+
+    .action-chip-accent {
+      border-color: var(--accent-hover-border);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .action-chip-accent:hover {
+      background-color: var(--hl-gold-badge-bg);
+    }
+
+    .action-chip svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .contrib-box {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+    }
+
+    .contrib-box.open {
+      display: block;
+      animation: fadeUp 0.2s ease;
+    }
+
+    .contrib-heading {
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .contrib-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .contrib-list li {
+      font-size: 0.815rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ===========================
+       Awards & Highlight Rows
+    =========================== */
+    .awards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .award-row {
+      padding: 0.95rem 1rem;
+      border-left: 3px solid transparent;
+      border-radius: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem 1rem;
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .award-hl-gold {
+      background-color: var(--hl-gold-bg);
+      border-left-color: var(--hl-gold-border);
+      margin-bottom: 0.35rem;
+    }
+
+    .award-hl-ice {
+      background-color: var(--hl-ice-bg);
+      border-left-color: var(--hl-ice-border);
+      margin-bottom: 0.35rem;
+    }
+
+    .award-left {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .award-year {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      min-width: 44px;
+    }
+
+    .award-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .award-issuer {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.18rem;
+    }
+
+    /* ===========================
+       Footer
+    =========================== */
+    .prism-footer {
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border-hairline);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      padding: 1.45rem 0;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 1024px) {
+      html[data-theme="split"] .prism-footer {
+        background-color: transparent;
+        border-top: none;
+      }
+    }
+
+    .footer-grid {
+      gap: 0.85rem;
+    }
+
+    .footer-right-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+    }
+
+    .footer-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--accent);
+    }
+
+    /* ===========================
+       Modals & Toast
+    =========================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeUp 0.18s ease;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 660px;
+      background-color: #111a2e;
+      color: #f1f5f9;
+      border: 1px solid rgba(212, 168, 93, 0.32);
+      border-radius: 1rem;
+      box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    html[data-theme="light"] .modal-dialog {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-color: #e2e8f0;
+    }
+
+    .modal-dialog-wide {
+      max-width: 920px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background-color: rgba(148, 163, 184, 0.15);
+      color: #f1f5f9;
+    }
+
+    html[data-theme="light"] .modal-close:hover {
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 1.15rem 1.25rem;
+    }
+
+    .bibtex-pre {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-radius: 0.7rem;
+      background-color: #080d1a;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    html[data-theme="light"] .bibtex-pre {
+      background-color: #f8fafc;
+      color: #0f172a;
+      border-color: #e2e8f0;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      padding: 0.85rem 1.25rem 1.1rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 0.55rem;
+      background-color: #9e7332;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #855e24;
+    }
+
+    .btn-ghost {
+      padding: 0.45rem 0.85rem;
+      border-radius: 0.55rem;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      font-size: 0.8rem;
+      color: inherit;
+    }
+
+    .btn-ghost:hover {
+      border-color: #d4a85d;
+    }
+
+    .lightbox-stage {
+      background-color: #ffffff;
+      border-radius: 0.7rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-height: 74vh;
+      overflow: auto;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.75rem;
+      transform: translate(-50%, 14px);
+      padding: 0.58rem 1.1rem;
+      border-radius: 9999px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(212, 168, 93, 0.35);
+      font-size: 0.8rem;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @media print {
+      header, footer, #split-backdrop, .no-print, #langDropdownWrapper, #themeSegmentGroup, .modal-overlay, #toast {
+        display: none !important;
+      }
+      body, #mainContentArea {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .prism-grid {
+        display: block !important;
+      }
+      aside {
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin-bottom: 1.5rem !important;
+      }
+      .prism-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Diagonal Split-Tone Backdrop (Desktop Split Theme) -->
+  <div id="split-backdrop" aria-hidden="true">
+    <div class="split-navy-layer"></div>
+    <div class="split-edge-sheen"></div>
+  </div>
+
+  <!-- Sticky Top Navigation -->
+  <header id="topHeader" class="prism-nav">
+    <div class="page-shell nav-shell">
+      <div class="nav-top-row">
+        <!-- Brand aligned to left sidebar -->
+        <div id="navBrandCol">
+          <button type="button" class="brand-btn" onclick="switchView('about'); window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="Home">
+            <span id="navBrandName">韩松均</span>
+            <span id="navBrandSub" class="brand-sub">Fudan Univ.</span>
+          </button>
+        </div>
+
+        <!-- Nav tabs + Language + Theme controls aligned to right column -->
+        <div id="navRightGroup">
+          <nav class="nav-tabs-desktop" aria-label="Primary Navigation">
+            <button type="button" class="nav-tab active" data-tab="about" onclick="switchView('about')">关于</button>
+            <button type="button" class="nav-tab" data-tab="publications" onclick="switchView('publications')">论文</button>
+            <button type="button" class="nav-tab" data-tab="awards" onclick="switchView('awards')">荣誉</button>
+          </nav>
+
+          <div class="nav-controls">
+            <!-- Language Switcher Dropdown -->
+            <div id="langDropdownWrapper" class="lang-wrapper">
+              <button type="button" id="langMenuBtn" class="lang-trigger" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(event)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span id="langCurrentLabel">中文</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div id="langMenu" class="lang-menu" role="menu">
+                <div class="lang-menu-row">
+                  <button type="button" class="lang-opt-btn active" data-lang-opt="zh" onclick="setLang('zh')">
+                    <span>中文界面</span>
+                    <span class="font-mono" style="font-size: 0.68rem; opacity: 0.7;">#zh</span>
+                  </button>
+                  <button type="button" class="lang-copy-btn" title="Copy #zh link" onclick="copyLangUrl('zh')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <div class="lang-menu-row">
+                  <button type="button" class="lang-opt-btn" data-lang-opt="en" onclick="setLang('en')">
+                    <span>English View</span>
+                    <span class="font-mono" style="font-size: 0.68rem; opacity: 0.7;">#en</span>
+                  </button>
+                  <button type="button" class="lang-copy-btn" title="Copy #en link" onclick="copyLangUrl('en')">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3-Way Theme Toggle -->
+            <div id="themeSegmentGroup" class="theme-seg-group" role="group" aria-label="Theme Mode">
+              <button type="button" data-theme-btn="split" onclick="applyTheme('split')" class="theme-seg-btn active">拼接</button>
+              <button type="button" data-theme-btn="light" onclick="applyTheme('light')" class="theme-seg-btn">浅色</button>
+              <button type="button" data-theme-btn="dark" onclick="applyTheme('dark')" class="theme-seg-btn">深色</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Row (< 768px) -->
+      <nav class="nav-tabs-mobile no-scrollbar" aria-label="Mobile Navigation">
+        <button type="button" class="nav-tab active" data-tab="about" onclick="switchView('about')">关于</button>
+        <button type="button" class="nav-tab" data-tab="publications" onclick="switchView('publications')">论文</button>
+        <button type="button" class="nav-tab" data-tab="awards" onclick="switchView('awards')">荣誉</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Content Shell -->
+  <main class="page-shell page-main">
+    <div class="prism-grid">
+      <!-- Left Persistent Profile Sidebar -->
+      <aside id="sidebarAside" aria-label="Profile Sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-header-flex">
+            <div class="avatar-frame">
+              <img src="./photo.jpg" alt="Songjun Han (韩松均)" width="176" height="176">
+            </div>
+            <div class="profile-name-block">
+              <h1 id="profileName" class="profile-name">韩松均</h1>
+              <div id="profileAltName" class="profile-alt-name">Songjun Han</div>
+              <div id="profileRole" class="profile-role">博士研究生 · 无线通信与信号处理</div>
+              <div id="profileInst" class="profile-inst">复旦大学 · 未来信息创新学院</div>
+            </div>
+          </div>
+
+          <div class="sidebar-divider"></div>
+
+          <ul class="contact-list sidebar-wrap">
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <div>
+                <a href="mailto:202322010937@std.uestc.edu.cn">202322010937@std.uestc.edu.cn</a>
+                <button type="button" class="inline-copy-btn" onclick="copyText('202322010937@std.uestc.edu.cn', 'email')" aria-label="Copy Email" title="Copy Email">
+                  <span id="copyEmailLabel">复制</span>
+                </button>
+              </div>
+            </li>
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9 9v6"></path>
+                <circle cx="9" cy="6.8" r="0.6" fill="currentColor"></circle>
+                <path d="M12.2 9h2.1a3 3 0 0 1 0 6h-2.1V9z"></path>
+              </svg>
+              <a href="https://orcid.org/0009-0004-9826-2742" target="_blank" rel="noopener noreferrer">ORCID: 0009-0004-9826-2742</a>
+            </li>
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span id="profileLocation">中国上海 · 复旦大学</span>
+            </li>
+            <li class="contact-item">
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              <span id="profileAdvisor">导师：王昕 教授 (IEEE Fellow)</span>
+            </li>
+          </ul>
+
+          <div class="prism-inset interests-card">
+            <h2 id="interestsHeading" class="interests-title">研究方向</h2>
+            <ul id="interestsList" class="interests-list"></ul>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Dynamic Main Content Area -->
+      <section id="mainContentArea" aria-live="polite">
+        <!-- VIEW 1: ABOUT -->
+        <div id="view-about" class="view-panel active">
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 id="bioHeading" class="section-title">个人简介</h2>
+              </div>
+              <a href="mailto:202322010937@std.uestc.edu.cn" id="bioContactLink" class="prism-link">联系邮箱 →</a>
+            </div>
+
+            <div class="prism-card bio-card">
+              <p class="bio-prose">
+                <strong>Songjun Han</strong> was born in Shandong, China in 2001. He was a recommended student (exempt from the entrance examination) at Shandong Experimental High School. He received the M.S. degree with the School of Information and Communication Engineering, University of Electronic Science and Technology of China, Chengdu, China in 2026. He is currently pursuing the Ph.D. degree with the College of Future Information Technology, Fudan University, Shanghai, China. He has received the National Scholarship, Outstanding Graduate Award, and Xianghui Scholarship. His current research interests include reconfigurable intelligent surfaces (RIS)-aided communication systems, green communication and networking for the Internet of Things, wireless communication, and signal processing.
+              </p>
+            </div>
+
+            <!-- 4-Card Summary Metrics -->
+            <div id="statsGrid" class="stats-grid"></div>
+          </div>
+
+          <!-- Selected Publications Preview -->
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 id="selectedPubHeading" class="section-title">代表性论文</h2>
+                <p id="selectedPubSub" class="section-subtitle">在投与在审论文置顶，已录用论文按发表时间由近到远排列。</p>
+              </div>
+              <button type="button" id="viewAllPubsBtn" class="prism-link" onclick="switchView('publications')">查看全部论文 (7) →</button>
+            </div>
+            <div id="selectedPubList" class="pub-list"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 2: PUBLICATIONS -->
+        <div id="view-publications" class="view-panel">
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 id="pubPageHeading" class="section-title">学术论文</h2>
+                <p id="pubPageSub" class="section-subtitle"></p>
+              </div>
+            </div>
+
+            <div class="pub-toolbar">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="pubSearchInput" class="search-input" placeholder="按标题、作者、期刊或关键词检索论文..." autocomplete="off">
+                <button type="button" id="pubSearchClear" class="search-clear" aria-label="Clear search" onclick="clearPubSearch()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+              </div>
+              <div id="pubFilterBar" class="filter-bar" role="group" aria-label="Publication Filters"></div>
+            </div>
+
+            <div id="pubLegend" class="pub-legend"></div>
+            <div id="pubFullList" class="pub-list"></div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: AWARDS -->
+        <div id="view-awards" class="view-panel">
+          <div class="section-block">
+            <div class="section-header">
+              <div>
+                <h2 id="awardsPageHeading" class="section-title">荣誉奖项</h2>
+                <p id="awardsPageSub" class="section-subtitle"></p>
+              </div>
+            </div>
+            <div id="awardFilterBar" class="filter-bar" style="margin-bottom: 1.1rem;" role="group" aria-label="Award Filters"></div>
+            <div id="awardsList" class="awards-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer aligned to 2-column grid -->
+  <footer id="siteFooter" class="prism-footer">
+    <div class="page-shell">
+      <div class="prism-grid footer-grid">
+        <div id="footerLeft">
+          <span id="footerCopyright">© 2026 韩松均 · Songjun Han</span>
+        </div>
+        <div id="footerRight">
+          <div class="footer-right-inner">
+            <div class="footer-links">
+              <button type="button" onclick="setLang('zh')">#zh</button>
+              <span style="opacity: 0.4;">|</span>
+              <button type="button" onclick="setLang('en')">#en</button>
+              <span style="opacity: 0.4;">·</span>
+              <a href="mailto:202322010937@std.uestc.edu.cn">Email</a>
+              <a href="https://orcid.org/0009-0004-9826-2742" target="_blank" rel="noopener noreferrer">ORCID</a>
+              <a href="https://github.com/xyjoey/PRISM" target="_blank" rel="noopener noreferrer">Inspired by PRISM</a>
+            </div>
+            <div class="footer-links">
+              <button type="button" id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">↑ 顶部</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BibTeX Modal -->
+  <div id="bibtexModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bibtexModalTitle" onclick="if (event.target === this) closeBibtexModal();">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="bibtexModalTitle" class="modal-title">BibTeX Citation</h3>
+        <button type="button" class="modal-close" aria-label="Close modal" onclick="closeBibtexModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre id="bibtexContent" class="bibtex-pre"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" id="bibtexCloseBtn" class="btn-ghost" onclick="closeBibtexModal()">关闭</button>
+        <button type="button" id="bibtexCopyBtn" class="btn-primary" onclick="copyCurrentBibtex()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span id="bibtexCopyLabel">复制 BibTeX</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paper Figure Lightbox Modal -->
+  <div id="figureModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="figureModalTitle" onclick="if (event.target === this) closeFigureModal();">
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="modal-head">
+        <h3 id="figureModalTitle" class="modal-title">Figure Preview</h3>
+        <button type="button" class="modal-close" aria-label="Close preview" onclick="closeFigureModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="lightbox-stage">
+          <img id="figureModalImg" src="" alt="Paper architecture figure">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ================================================================
+       DATA REGISTRY — Easy to update publications & awards
+    ================================================================ */
+    const UI_STRINGS = {
+      zh: {
+        pageTitle: '韩松均 | Songjun Han — 学术主页',
+        brandName: '韩松均',
+        brandSub: '复旦大学',
+        langCurrent: '中文',
+        tabs: { about: '关于', publications: '论文', awards: '荣誉' },
+        themes: { split: '拼接', light: '浅色', dark: '深色' },
+        profileName: '韩松均',
+        profileAltName: 'Songjun Han',
+        profileRole: '博士研究生 · 无线通信与信号处理',
+        profileInst: '复旦大学 · 未来信息创新学院',
+        profileLocation: '中国上海 · 复旦大学',
+        profileAdvisor: '导师：王昕 教授 (IEEE Fellow)',
+        copyEmail: '复制',
+        interestsHeading: '研究方向',
+        interests: [
+          '可重构智能表面 (RIS) 辅助通信',
+          '混合精度量化无线通信系统',
+          '连续角功率谱恢复与信号处理',
+          '绿色物联网通信与网络'
+        ],
+        bioHeading: '个人简介',
+        bioContact: '联系邮箱 →',
+        stats: [
+          { num: '7', label: '学术论文', sub: '4 篇第一作者', action: () => openPubFilter('all') },
+          { num: '4', label: '已录用 IEEE 期刊', sub: 'TWC · IoT-J · TGCN · Sensors J.', action: () => openPubFilter('accepted') },
+          { num: '3', label: '在审 / 投稿论文', sub: 'IEEE TWC (1) · IEEE TSP (2)', action: () => openPubFilter('pending') },
+          { num: '3', label: '奖学金与荣誉', sub: '国奖 · 相辉奖学金 · 优毕', action: () => switchView('awards') }
+        ],
+        selectedPubHeading: '代表性论文',
+        selectedPubSub: '在投与在审论文置顶，已录用论文按发表时间由近到远排列。',
+        viewAllPubs: '查看全部论文 (7) →',
+        pubPageHeading: '学术论文',
+        pubPageSub: '共 7 篇学术论文 · 4 篇第一作者 · 4 篇已录用 IEEE 期刊 · 3 篇在审/投稿',
+        pubSearchPlaceholder: '按标题、作者、期刊、状态或关键词检索论文...',
+        pubLegend: '注：高亮下划线为本人署名，* 表示通信作者。点击论文缩略图可查看高清大图。',
+        pubFilters: [
+          { id: 'all', label: '全部' },
+          { id: 'first', label: '第一作者' },
+          { id: 'coauthor', label: '合作论文' },
+          { id: 'accepted', label: '已录用' },
+          { id: 'pending', label: '在审 / 投稿' }
+        ],
+        expandContrib: '+ 展开主要贡献',
+        collapseContrib: '− 收起主要贡献',
+        contribHeading: '主要贡献要点',
+        btnBibtex: 'BibTeX',
+        btnPdf: 'PDF',
+        btnCode: 'Code',
+        btnDoi: 'DOI',
+        emptyPubs: '未找到匹配的论文，请尝试更换检索词或筛选条件。',
+        awardsPageHeading: '荣誉奖项',
+        awardsPageSub: '国家级与校级奖学金及荣誉表彰',
+        awardFilters: [
+          { id: 'all', label: '全部' },
+          { id: 'national', label: '国家级' },
+          { id: 'university', label: '校级' }
+        ],
+        backToTop: '↑ 顶部',
+        footerCopyright: '© 2026 韩松均 · Songjun Han',
+        bibtexClose: '关闭',
+        bibtexCopy: '复制 BibTeX',
+        toastEmail: '已复制邮箱地址',
+        toastBibtex: '已复制 BibTeX 引用',
+        toastLangZh: '已复制中文页面链接 (#zh)',
+        toastLangEn: '已复制英文页面链接 (#en)',
+        toastCopyFail: '复制失败，请手动复制'
+      },
+      en: {
+        pageTitle: 'Songjun Han | 韩松均 — Academic Homepage',
+        brandName: 'Songjun Han',
+        brandSub: 'Fudan Univ.',
+        langCurrent: 'English',
+        tabs: { about: 'About', publications: 'Publications', awards: 'Awards' },
+        themes: { split: 'Split', light: 'Light', dark: 'Dark' },
+        profileName: 'Songjun Han',
+        profileAltName: '韩松均',
+        profileRole: 'Ph.D. Student · Wireless Comm. & Signal Processing',
+        profileInst: 'College of Future Information Technology, Fudan University',
+        profileLocation: 'Shanghai, China · Fudan Univ.',
+        profileAdvisor: 'Advisor: Prof. Xin Wang (IEEE Fellow)',
+        copyEmail: 'Copy',
+        interestsHeading: 'Research Interests',
+        interests: [
+          'RIS-Aided Communication Systems',
+          'Mixed-Resolution Quantized MIMO',
+          'Continuous APS Recovery & Signal Processing',
+          'Green IoT Communication & Networking'
+        ],
+        bioHeading: 'Biography',
+        bioContact: 'Email Me →',
+        stats: [
+          { num: '7', label: 'Publications', sub: '4 First-Author Papers', action: () => openPubFilter('all') },
+          { num: '4', label: 'Accepted IEEE Journals', sub: 'TWC · IoT-J · TGCN · Sensors J.', action: () => openPubFilter('accepted') },
+          { num: '3', label: 'Under Review / Submitted', sub: 'IEEE TWC (1) · IEEE TSP (2)', action: () => openPubFilter('pending') },
+          { num: '3', label: 'Awards & Honors', sub: 'National · Xianghui · Outstanding Grad.', action: () => switchView('awards') }
+        ],
+        selectedPubHeading: 'Selected Publications',
+        selectedPubSub: 'Submitted manuscripts and those under review appear first, followed by accepted papers in reverse publication order.',
+        viewAllPubs: 'View All Publications (7) →',
+        pubPageHeading: 'Publications',
+        pubPageSub: '7 papers in total · 4 First-Author · 4 Accepted IEEE Journals · 3 Under Review / Submitted',
+        pubSearchPlaceholder: 'Search by title, author, journal, status, or keywords...',
+        pubLegend: 'Note: Underlined name indicates Songjun Han; * denotes corresponding author. Click any thumbnail to inspect the full figure.',
+        pubFilters: [
+          { id: 'all', label: 'All' },
+          { id: 'first', label: 'First Author' },
+          { id: 'coauthor', label: 'Co-authored' },
+          { id: 'accepted', label: 'Accepted' },
+          { id: 'pending', label: 'Under Review / Submitted' }
+        ],
+        expandContrib: '+ Key Contributions',
+        collapseContrib: '− Hide Contributions',
+        contribHeading: 'Key Contributions',
+        btnBibtex: 'BibTeX',
+        btnPdf: 'PDF',
+        btnCode: 'Code',
+        btnDoi: 'DOI',
+        emptyPubs: 'No matching publications found. Try another keyword or filter.',
+        awardsPageHeading: 'Honors & Awards',
+        awardsPageSub: 'National and university scholarships and academic distinctions',
+        awardFilters: [
+          { id: 'all', label: 'All' },
+          { id: 'national', label: 'National' },
+          { id: 'university', label: 'University' }
+        ],
+        backToTop: '↑ Top',
+        footerCopyright: '© 2026 Songjun Han · 韩松均',
+        bibtexClose: 'Close',
+        bibtexCopy: 'Copy BibTeX',
+        toastEmail: 'Email copied to clipboard',
+        toastBibtex: 'BibTeX copied to clipboard',
+        toastLangZh: 'Copied Chinese URL (#zh)',
+        toastLangEn: 'Copied English URL (#en)',
+        toastCopyFail: 'Copy failed — please copy manually'
+      }
+    };
+
+    // Use the IEEE publication date or the available submission date for manuscripts.
+    const PUBLICATIONS = [
+      {
+        id: 'han2026downlink',
+        year: '2026',
+        sortDate: '2025-10-06',
+        status: 'accepted',
+        firstAuthor: true,
+        selected: true,
+        title: 'Downlink Sum Rate Maximization for RIS-Aided Multi-User MIMO Systems With Mixed-Resolution DACs Architectures',
+        authors: ['Songjun Han', 'Yi Liao*', 'Tongmin Xiong'],
+        venueShort: 'IEEE TWC',
+        venueFull: 'IEEE Transactions on Wireless Communications, vol. 25, pp. 4920–4935, 2026.',
+        badges: {
+          zh: [
+            { text: '2026', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE TWC', cls: 'badge-champ' },
+            { text: 'JCR Q1 · 中科院一区 TOP', cls: 'badge-neutral' },
+            { text: '第一作者', cls: 'badge-gold' }
+          ],
+          en: [
+            { text: '2026', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE TWC', cls: 'badge-champ' },
+            { text: 'JCR Q1 · CAS Q1 TOP', cls: 'badge-neutral' },
+            { text: 'First Author', cls: 'badge-gold' }
+          ]
+        },
+        summary: {
+          zh: '针对混合精度 DAC 架构下的 RIS 辅助下行多用户 MIMO 系统，提出基于变量解耦的五块 BCD 优化框架与实数域预处理 ADMM（PADMM-R）算法，联合优化主动波束赋形、RIS 相移与混合精度 DAC 空间配置以最大化系统和速率。',
+          en: 'Formulates and solves joint active beamforming, RIS phase-shift, and mixed-resolution DAC spatial configuration optimization for RIS-aided downlink MU-MIMO systems via a variable-decoupling BCD framework and a real-domain PADMM-R algorithm.'
+        },
+        contributions: {
+          zh: [
+            '推导混合精度 DAC 架构下的下行可达和速率闭式表达，建立联合主动波束赋形、RIS 相移与 DAC 空间配置的混合整数非凸优化问题；',
+            '结合拉格朗日对偶变换与二次变换解耦分式目标函数，设计五块变量交替优化的 BCD 框架并给出收敛性分析；',
+            '提出精确建模波束赋形与量化噪声动态耦合的凸 QCQP 求解器、低复杂度 ADMM 相移优化算法，以及基于等价连续化与特征值补偿的实数域 PADMM-R 算法，将组合 DAC 配置复杂度由 O(2^N) 降至 O(T₂N²)；',
+            '将整套优化框架推广至 Bussgang 定理非线性量化模型，在高精度 DAC 占比 ρ = 0.5 时即逼近全高精度 DAC 的和速率性能。'
+          ],
+          en: [
+            'Derives closed-form achievable downlink sum-rate expressions under mixed-resolution DACs and formulates a joint beamforming, RIS phase-shift, and DAC spatial configuration MINLP problem.',
+            'Combines Lagrangian dual and quadratic transforms to decouple the fractional objective into a convergent five-block BCD framework.',
+            'Develops a dynamic quantization-noise-coupled convex QCQP beamformer, low-complexity ADMM phase-shift update, and real-domain PADMM-R solver that reduces combinatorial DAC selection from O(2^N) to O(T₂N²).',
+            'Generalizes the entire framework to the Bussgang nonlinear quantization model, achieving near full-resolution performance at only 50% high-resolution DAC ratio (ρ = 0.5).'
+          ]
+        },
+        preview: './papers/3a532b6f-6a10-434c-9cfd-587864d9ba88.png',
+        pdf: './pdf/downlink_sum_rate_maximization_for_ris-aided_multi-user_mimo_systems_with_mixed-resolution_dacs_architectures.pdf',
+        doi: 'https://doi.org/10.1109/twc.2025.3615456',
+        code: null,
+        bibtex: `@article{han2026downlink,
+  author  = {Han, Songjun and Liao, Yi and Xiong, Tongmin},
+  title   = {Downlink Sum Rate Maximization for RIS-Aided Multi-User MIMO Systems With Mixed-Resolution DACs Architectures},
+  journal = {IEEE Transactions on Wireless Communications},
+  year    = {2026},
+  volume  = {25},
+  pages   = {4920--4935},
+  doi     = {10.1109/TWC.2025.3615456}
+}`
+      },
+      {
+        id: 'xiong2026integrated',
+        year: '2026',
+        sortDate: '2025-12-08',
+        status: 'accepted',
+        firstAuthor: false,
+        selected: true,
+        title: 'Integrated Sensing and Communication With MIMO-OTFS: Energy-Conscious Channel Reconstruction via Efficient Target Parameter Estimation',
+        authors: ['Tongmin Xiong', 'Yi Liao*', 'Songjun Han', 'Ying-Chang Liang (Fellow, IEEE)'],
+        venueShort: 'IEEE TGCN',
+        venueFull: 'IEEE Transactions on Green Communications and Networking, vol. 10, pp. 1552–1564, 2026.',
+        badges: {
+          zh: [
+            { text: '2026', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE TGCN', cls: 'badge-champ' },
+            { text: 'JCR Q1 · 中科院二区', cls: 'badge-neutral' },
+            { text: '合作论文', cls: 'badge-ice' }
+          ],
+          en: [
+            { text: '2026', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE TGCN', cls: 'badge-champ' },
+            { text: 'JCR Q1 · CAS Q2', cls: 'badge-neutral' },
+            { text: 'Co-authored', cls: 'badge-ice' }
+          ]
+        },
+        summary: {
+          zh: '针对双分数时延-多普勒下的 MIMO-OTFS 通感一体化系统，构建时延-多普勒域匹配滤波与可分离/不可分离双分支目标参数估计框架（RSOI 与 JPSO-SRA），以极低计算复杂度实现高精度目标感知与高能效实时信道重构。',
+          en: 'Introduces a doubly-fractional MIMO-OTFS ISAC channel matrix model, DD-domain matched filter, and two-branch RSOI / JPSO-SRA estimators for low-complexity target parameter sensing and energy-conscious real-time channel reconstruction.'
+        },
+        contributions: {
+          zh: [
+            '建立显式刻画离网分数时延与分数多普勒泄漏效应的矩阵化 MIMO-OTFS 雷达感知信道模型；',
+            '设计适配分数泄漏结构的时延-多普勒（DD）域匹配滤波矩阵，无需严格信号正交假设即可隐式分离各发射天线回波并提取目标信道信息向量，结合 MUSIC 实现 10⁻² 量级测角精度；',
+            '依据幅值谱是否发生峰合并采用分治估计策略：对可分离多目标提出 RSOI 算法实现距离/速度解耦与 O(1) 常数复杂度解析估计；对不可分离近邻目标提出 JPSO-SRA 离网超分辨联合估计算法，复杂度远低于传统 O((MN)²) 最大似然搜索。'
+          ],
+          en: [
+            'Formulates a matrix-based MIMO-OTFS radar sensing channel model explicitly capturing off-grid fractional delay and fractional Doppler leakage.',
+            'Designs a DD-domain matched filter matched to fractional leakage that separates multi-antenna echoes without strict orthogonality, enabling MUSIC angle estimation at ~10⁻² accuracy.',
+            'Establishes a peak-separability dual-branch estimator: closed-form O(1) decoupled RSOI for separable targets and low-complexity off-grid super-resolution JPSO-SRA for closely spaced inseparable targets.'
+          ]
+        },
+        preview: './papers/9a518bb0-ab0d-4b3a-8d66-1102e5447a42.png',
+        pdf: './pdf/xiong-等---2026---integrated-sensing-and-communication-with-mimo-otfs-energy-conscious-channel-reconstruction-via-eff.pdf',
+        doi: 'https://doi.org/10.1109/tgcn.2025.3641228',
+        code: null,
+        bibtex: `@article{xiong2026integrated,
+  author  = {Xiong, Tongmin and Liao, Yi and Han, Songjun and Liang, Ying-Chang},
+  title   = {Integrated Sensing and Communication With MIMO-OTFS: Energy-Conscious Channel Reconstruction via Efficient Target Parameter Estimation},
+  journal = {IEEE Transactions on Green Communications and Networking},
+  year    = {2026},
+  volume  = {10},
+  pages   = {1552--1564},
+  doi     = {10.1109/TGCN.2025.3641228}
+}`
+      },
+      {
+        id: 'han2025joint',
+        year: '2025',
+        sortDate: '2025-06-03',
+        status: 'accepted',
+        firstAuthor: true,
+        selected: true,
+        title: 'Joint Channel Estimation for RIS-Aided mmWave MIMO Wireless Communication Systems With Mixed-Resolution Quantization Schemes',
+        authors: ['Songjun Han', 'Yi Liao*', 'Sihui Chen', 'Ying-Chang Liang (Fellow, IEEE)'],
+        venueShort: 'IEEE IoT-J',
+        venueFull: 'IEEE Internet of Things Journal, vol. 12, no. 16, pp. 33756–33768, Aug. 2025.',
+        badges: {
+          zh: [
+            { text: '2025', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE IoT-J', cls: 'badge-champ' },
+            { text: 'JCR Q1 · 中科院二区 TOP', cls: 'badge-neutral' },
+            { text: '第一作者', cls: 'badge-gold' }
+          ],
+          en: [
+            { text: '2025', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE IoT-J', cls: 'badge-champ' },
+            { text: 'JCR Q1 · CAS Q2 TOP', cls: 'badge-neutral' },
+            { text: 'First Author', cls: 'badge-gold' }
+          ]
+        },
+        summary: {
+          zh: '面向混合精度 ADC 架构的 RIS 辅助毫米波 MIMO 系统，提出基于混合量化预处理的行列联合稀疏与泄漏结构正交匹配追踪（LSOMP）信道估计算法，在大幅降低接收端功耗（>40%）与导频开销的同时有效克服高信噪比随机共振退化。',
+          en: 'Proposes a mixed-resolution quantization preprocessing method and a Leakage-Structure Orthogonal Matching Pursuit (LSOMP) channel estimator for RIS-aided mmWave MIMO systems, cutting receiver power by >40% and pilot overhead while stabilizing high-SNR estimation.'
+        },
+        contributions: {
+          zh: [
+            '基于 AQNM 推导混合精度 ADC 接收机量化信号与电路功耗模型，设计量化信道估计预处理模块，有效抑制低精度量化在高 SNR 区的随机共振性能退化；',
+            '在网格对齐条件下利用角域信道的行列结构稀疏性，提出联合估计非零列/行支撑集的压缩感知算法，仅用 Q = 32 导频即可优于对比方法 Q = 144 导频的估计精度；',
+            '针对离网角度失配引起的能量泄漏问题，建模块状泄漏稀疏结构并提出 LSOMP 算法（复杂度与 SSOMP 同阶），在网格失配场景下 NMSE 降低超 2 dB，且 ρ = 0.5 时接收机功耗较全高精度 ADC 降低超 40%。'
+          ],
+          en: [
+            'Models mixed-resolution ADC reception and circuit power via AQNM and introduces a quantization preprocessing stage that eliminates high-SNR stochastic resonance degradation.',
+            'Exploits joint row-column angular sparsity under on-grid conditions to outperform baseline estimators using Q = 32 pilots versus Q = 144 pilots.',
+            'Models off-grid angular power leakage as block-structured support and proposes LSOMP (same complexity order as SSOMP), cutting NMSE by >2 dB under mismatch and reducing receiver power by >40% at ρ = 0.5.'
+          ]
+        },
+        preview: './papers/af539970-06c4-4b2b-a5d0-a23ea0711972.png',
+        pdf: './pdf/r1.pdf',
+        doi: 'https://doi.org/10.1109/jiot.2025.3576287',
+        code: null,
+        bibtex: `@article{han2025joint,
+  author  = {Han, Songjun and Liao, Yi and Chen, Sihui and Liang, Ying-Chang},
+  title   = {Joint Channel Estimation for RIS-Aided mmWave MIMO Wireless Communication Systems With Mixed-Resolution Quantization Schemes},
+  journal = {IEEE Internet of Things Journal},
+  year    = {2025},
+  month   = {aug},
+  volume  = {12},
+  number  = {16},
+  pages   = {33756--33768},
+  doi     = {10.1109/JIOT.2025.3576287}
+}`
+      },
+      {
+        id: 'chen2025joint',
+        year: '2025',
+        sortDate: '2025-06-24',
+        status: 'accepted',
+        firstAuthor: false,
+        selected: true,
+        title: 'Joint Azimuth–Velocity Estimation for Moving Targets With 2-D Frequency-Mode Hopping OAM Radar',
+        authors: ['Sihui Chen', 'Yi Liao*', 'Songjun Han', 'Mengdao Xing (Fellow, IEEE)'],
+        venueShort: 'IEEE Sensors J.',
+        venueFull: 'IEEE Sensors Journal, vol. 25, no. 15, pp. 29053–29063, Aug. 2025.',
+        badges: {
+          zh: [
+            { text: '2025', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE Sensors J.', cls: 'badge-champ' },
+            { text: 'JCR Q1', cls: 'badge-neutral' },
+            { text: '合作论文', cls: 'badge-ice' }
+          ],
+          en: [
+            { text: '2025', cls: 'badge-neutral font-mono' },
+            { text: 'IEEE Sensors J.', cls: 'badge-champ' },
+            { text: 'JCR Q1', cls: 'badge-neutral' },
+            { text: 'Co-authored', cls: 'badge-ice' }
+          ]
+        },
+        summary: {
+          zh: '针对脉冲轨道角动量（OAM）雷达中运动目标径向速度引发的方位-多普勒相位耦合与距离模糊问题，提出二维频-模捷变 OAM 雷达（FMHR）架构及专用稀疏重构模型，实现三维高分辨参数估计与强抗欺骗干扰能力。',
+          en: 'Proposes an OAM-based 2-D Frequency-Mode Hopping Radar (FMHR) architecture and sparse recovery model that decouples radial-velocity Doppler phase from intermodal azimuth phase, achieving high-resolution 3-D estimation and strong anti-jamming resilience.'
+        },
+        contributions: {
+          zh: [
+            '揭示传统脉冲 OAM 雷达在运动目标径向速度下的方位-速度相位耦合机理，提出脉间随机频率与 OAM 模态联合捷变（2-D FMHR）架构并通过 3-D 广义模糊函数验证其距离解模糊与方位-速度解耦特性；',
+            '建立面向 FMHR 的压缩感知三维稀疏重构模型，将脉内带宽压缩转化为脉间合成带宽积累，实现较传统 FFT 提升 2 倍的超分辨距离-方位-速度联合估计；',
+            '采用遗传进化策略优化二维频-模编码以最小化观测矩阵最大相干系数（MCC 降低约 0.05），并在间歇采样转发干扰（ISJ）下将目标估计成功率从 TP-OAM 的 0% 提升至 80% 以上（256 脉冲）。'
+          ],
+          en: [
+            'Reveals azimuth-Doppler phase coupling in moving-target pulsed OAM radar and introduces a 2-D pulse-to-pulse Frequency-Mode Hopping Radar (FMHR) architecture validated via 3-D generalized ambiguity analysis.',
+            'Formulates a 3-D compressed sensing sparse recovery model leveraging inter-pulse synthetic bandwidth for 2× finer range-azimuth-velocity resolution than conventional FFT.',
+            'Optimizes 2-D frequency-mode hopping sequences via a genetic algorithm to lower mutual coherence (MCC reduced by ~0.05), raising estimation success under intermittent sampling jamming from 0% to >80%.'
+          ]
+        },
+        preview: './papers/828c0c63-7f37-4db3-a984-1edc414cf9f2.png',
+        pdf: './pdf/chen-等---2025---joint-azimuth-velocity-estimation-for-moving-targets-with-2-d-frequency-mode-hopping-oam-radar.pdf',
+        doi: 'https://doi.org/10.1109/jsen.2025.3580840',
+        code: null,
+        bibtex: `@article{chen2025joint,
+  author  = {Chen, Sihui and Liao, Yi and Han, Songjun and Xing, Mengdao},
+  title   = {Joint Azimuth-Velocity Estimation for Moving Targets With 2-D Frequency-Mode Hopping OAM Radar},
+  journal = {IEEE Sensors Journal},
+  year    = {2025},
+  month   = {aug},
+  volume  = {25},
+  number  = {15},
+  pages   = {29053--29063},
+  doi     = {10.1109/JSEN.2025.3580840}
+}`
+      },
+      {
+        id: 'han2027leakagestructured',
+        year: '2027',
+        sortDate: '2027',
+        status: 'pending',
+        firstAuthor: true,
+        selected: true,
+        title: 'Leakage-Structured Model-Driven Channel Estimation in RIS-Aided mmWave MIMO Systems With Mixed-Resolution Quantization',
+        authors: ['Songjun Han', 'Yi Liao*'],
+        venueShort: 'IEEE TWC',
+        venueFull: 'IEEE Transactions on Wireless Communications, 2027 (Under Review).',
+        badges: {
+          zh: [
+            { text: '审稿中', cls: 'badge-ice font-mono' },
+            { text: 'IEEE TWC', cls: 'badge-champ' },
+            { text: '第一作者', cls: 'badge-gold' },
+            { text: '开源代码', cls: 'badge-neutral' }
+          ],
+          en: [
+            { text: 'Under Review', cls: 'badge-ice font-mono' },
+            { text: 'IEEE TWC', cls: 'badge-champ' },
+            { text: 'First Author', cls: 'badge-gold' },
+            { text: 'Open Code', cls: 'badge-neutral' }
+          ]
+        },
+        summary: {
+          zh: '将基于角域泄漏结构的自适应压缩感知（ALSOMP）与带轴向注意力的门控 U-Net 模型驱动残差精修相结合，面向混合精度 ADC 的 RIS 辅助毫米波 MIMO 系统实现高精度、强鲁棒性信道估计，并开源完整复现代码套件。',
+          en: 'Combines adaptive leakage-structured sparse recovery (ALSOMP) with a model-driven gated U-Net refiner equipped with axial attention for mixed-ADC RIS-aided mmWave MIMO channel estimation, accompanied by an open-source benchmark suite.'
+        },
+        contributions: {
+          zh: [
+            '提出「物理先验初始化 + 深度学习残差精修」的模型驱动信道估计框架：前端采用 ALSOMP 利用角域泄漏块结构估计粗信道，后端由带轴向注意力机制的门控 U-Net 完成精细化重构；',
+            '面向不同高精度 ADC 占比（0% / 25% / 50% / 75% / 100%）配置系统验证估计精度与量化硬件开销的折中特性；',
+            '整理并开源涵盖传统压缩感知基线、双通道 U-Net、已知导频 BiG-AMP 与适配 DD-FF-CE 的完整 Python + MATLAB 复现与评测代码库。'
+          ],
+          en: [
+            'Develops a physics-initialized, model-driven estimation pipeline pairing adaptive leakage-structured sparse recovery (ALSOMP) with an axial-attention gated U-Net residual refiner.',
+            'Systematically benchmarks accuracy-complexity-hardware trade-offs across mixed-ADC configurations (0%, 25%, 50%, 75%, and 100% high-resolution ADC ratios).',
+            'Releases a reproducible Python + MATLAB benchmark archive covering classical CS baselines, dual-channel U-Net, known-pilot BiG-AMP, and adapted DD-FF-CE.'
+          ]
+        },
+        preview: './papers/processing1.png',
+        pdf: null,
+        doi: null,
+        code: './code/paper_main_github.zip',
+        bibtex: `@article{han2027leakagestructured,
+  author  = {Han, Songjun and Liao, Yi},
+  title   = {Leakage-Structured Model-Driven Channel Estimation in RIS-Aided mmWave MIMO Systems With Mixed-Resolution Quantization},
+  journal = {IEEE Transactions on Wireless Communications},
+  year    = {2027},
+  note    = {Under review}
+}`
+      },
+      {
+        id: 'han2026continuous',
+        year: '2026',
+        sortDate: '2026-12',
+        status: 'pending',
+        firstAuthor: true,
+        selected: true,
+        title: 'Continuous Angular Power Spectrum Recovery from Channel Covariance–Part II: Jacobi–Fourier Polynomials Expansion for Uniform Planar Arrays',
+        authors: ['Songjun Han', 'Shengsong Luo', 'Chongbin Xu', 'Xiaojun Yuan (Fellow, IEEE)', 'Xin Wang* (Fellow, IEEE)'],
+        venueShort: 'IEEE TSP',
+        venueFull: 'IEEE Transactions on Signal Processing, Dec. 2026 (Submitted).',
+        badges: {
+          zh: [
+            { text: '已投稿', cls: 'badge-ice font-mono' },
+            { text: 'IEEE TSP', cls: 'badge-champ' },
+            { text: '第一作者', cls: 'badge-gold' }
+          ],
+          en: [
+            { text: 'Submitted', cls: 'badge-ice font-mono' },
+            { text: 'IEEE TSP', cls: 'badge-champ' },
+            { text: 'First Author', cls: 'badge-gold' }
+          ]
+        },
+        summary: {
+          zh: '作为连续角功率谱恢复系列研究的第二部分，将正交多项式展开框架从一维均匀线阵（ULA）拓展至二维均匀面阵（UPA），基于 Jacobi–Fourier 多项式基实现从信道协方差到二维连续角功率谱的无网格恢复。',
+          en: 'Extends continuous angular power spectrum (APS) recovery from channel covariance to 2-D uniform planar arrays (UPAs) via a Jacobi–Fourier polynomial expansion framework (Part II of the continuous APS recovery series).'
+        },
+        contributions: {
+          zh: [
+            '将信道协方差域连续角功率谱（APS）的正交多项式函数分析框架由一维 ULA 推广至二维均匀面阵（UPA）几何结构；',
+            '引入 Jacobi–Fourier 正交多项式基对二维角度域连续 APS 进行无网格参数化展开，建立二维空间协方差矩阵与展开系数之间的解析映射关系；',
+            '面向大规模 UPA 多天线系统的协方差域信号处理与 FDD 协方差转换任务提供连续域建模工具。'
+          ],
+          en: [
+            'Generalizes the orthogonal-polynomial continuous APS recovery framework from 1-D uniform linear arrays (ULAs) to 2-D uniform planar arrays (UPAs).',
+            'Applies Jacobi–Fourier orthogonal polynomial bases for gridless 2-D angular-domain APS parameterization, analytically linking UPA channel covariance to expansion coefficients.',
+            'Provides a continuous-domain modeling tool for covariance-based signal processing and FDD covariance conversion in massive UPA systems.'
+          ]
+        },
+        preview: './papers/cec15e97-f6b5-4e23-a397-5f9ffce5d4cb-2.png',
+        pdf: null,
+        doi: null,
+        code: null,
+        bibtex: `@article{han2026continuous,
+  author  = {Han, Songjun and Luo, Shengsong and Xu, Chongbin and Yuan, Xiaojun and Wang, Xin},
+  title   = {Continuous Angular Power Spectrum Recovery from Channel Covariance--Part II: Jacobi--Fourier Polynomials Expansion for Uniform Planar Arrays},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2026},
+  month   = {dec},
+  note    = {Submitted}
+}`
+      },
+      {
+        id: 'luo2026continuous',
+        year: '2026',
+        sortDate: '2026-11',
+        status: 'pending',
+        firstAuthor: false,
+        selected: true,
+        title: 'Continuous Angular Power Spectrum Recovery from Channel Covariance–Part I: Chebyshev Polynomials Expansion for Uniform Linear Arrays',
+        authors: ['Shengsong Luo', 'Ruilin Wu', 'Songjun Han', 'Chongbin Xu', 'Junjie Ma', 'Xiaojun Yuan (Fellow, IEEE)', 'Xin Wang* (Fellow, IEEE)'],
+        venueShort: 'IEEE TSP',
+        venueFull: 'IEEE Transactions on Signal Processing, Nov. 2026 (Submitted).',
+        badges: {
+          zh: [
+            { text: '已投稿', cls: 'badge-ice font-mono' },
+            { text: 'IEEE TSP', cls: 'badge-champ' },
+            { text: '合作论文', cls: 'badge-ice' }
+          ],
+          en: [
+            { text: 'Submitted', cls: 'badge-ice font-mono' },
+            { text: 'IEEE TSP', cls: 'badge-champ' },
+            { text: 'Co-authored', cls: 'badge-ice' }
+          ]
+        },
+        summary: {
+          zh: '提出基于切比雪夫多项式展开的连续角功率谱（APS）无网格恢复框架，推导空间协方差的精确级数表达、全局非负性半定规划（SDP）精确刻画及多阶差分分析先验正则化，显著提升有限孔径下的 APS 重构与 FDD 下行协方差预测精度。',
+          en: 'Develops a Chebyshev polynomial expansion framework for gridless continuous APS recovery from ULA channel covariance, combining an exact semidefinite nonnegativity characterization with multi-order derivative regularization for accurate APS reconstruction and FDD downlink covariance conversion.'
+        },
+        contributions: {
+          zh: [
+            '利用变换域切比雪夫正交多项式与贝塞尔函数性质，推导空间协方差的精确级数表达，将病态 APS 反演转化为有限维线性回归，截断误差直接受谱光滑度控制并避免周期延拓边界振荡；',
+            '基于 Markov–Lukács 定理推导切比雪夫系数空间中全局非负 APS 的精确半定规划（SDP）刻画，无需离散角度网格即可解析保证物理非负性；',
+            '设计加权多阶有限差分 ℓ₁ 分析先验正则项，在抑制有限孔径伪振荡的同时保留簇边界跃变，在合成簇状谱与 3GPP 38.901 UMa NLOS FDD 场景下显著降低 L₁ 失真、KL 散度与下行协方差转换 NMSE。'
+          ],
+          en: [
+            'Leverages transformed-domain Chebyshev polynomials and Bessel identities to derive an exact covariance series, turning ill-posed APS inversion into finite-dimensional regression free of periodic-extension boundary artifacts.',
+            'Establishes an exact semidefinite programming (SDP) characterization of globally nonnegative APS via the Markov–Lukács theorem without angular grid discretization.',
+            'Introduces a weighted multi-order finite-difference ℓ₁ analysis prior that suppresses ringing while preserving sharp cluster edges, reducing L₁ error, KL divergence, and 3GPP 38.901 FDD covariance conversion NMSE.'
+          ]
+        },
+        preview: './papers/db1197aa-4783-44ef-9b65-c3a127dda6ac.png',
+        pdf: './pdf/luo-等---continuous-angular-power-spectrum-recovery-from-channel-covariance-via-chebyshev-polynomials.pdf',
+        doi: null,
+        code: null,
+        bibtex: `@article{luo2026continuous,
+  author  = {Luo, Shengsong and Wu, Ruilin and Han, Songjun and Xu, Chongbin and Ma, Junjie and Yuan, Xiaojun and Wang, Xin},
+  title   = {Continuous Angular Power Spectrum Recovery from Channel Covariance--Part I: Chebyshev Polynomials Expansion for Uniform Linear Arrays},
+  journal = {IEEE Transactions on Signal Processing},
+  year    = {2026},
+  month   = {nov},
+  note    = {Submitted}
+}`
+      }
+    ];
+
+    PUBLICATIONS.sort((a, b) =>
+      Number(b.status === 'pending') - Number(a.status === 'pending') ||
+      b.sortDate.localeCompare(a.sortDate)
+    );
+
+    const AWARDS = [
+      {
+        year: '2026',
+        level: 'university',
+        highlight: 'award-hl-gold',
+        title: { zh: '相辉奖学金', en: 'Xianghui Scholarship' },
+        issuer: { zh: '复旦大学', en: 'Fudan University' },
+        badge: { zh: '校级荣誉', en: 'University', cls: 'badge-gold' }
+      },
+      {
+        year: '2026',
+        level: 'university',
+        highlight: 'award-hl-ice',
+        title: { zh: '优秀毕业生（硕士）', en: 'Outstanding Graduate Award (M.S.)' },
+        issuer: { zh: '电子科技大学', en: 'University of Electronic Science and Technology of China (UESTC)' },
+        badge: { zh: '校级荣誉', en: 'University', cls: 'badge-ice' }
+      },
+      {
+        year: '2025',
+        level: 'national',
+        highlight: 'award-hl-gold',
+        title: { zh: '国家奖学金', en: 'National Scholarship' },
+        issuer: { zh: '中华人民共和国教育部', en: 'Ministry of Education of the People’s Republic of China' },
+        badge: { zh: '国家级', en: 'National', cls: 'badge-gold' }
+      }
+    ];
+
+    /* ================================================================
+       STATE & RENDER ENGINE
+    ================================================================ */
+    const state = {
+      lang: 'zh',
+      theme: 'split',
+      view: 'about',
+      pubFilter: 'all',
+      pubQuery: '',
+      awardFilter: 'all',
+      expandedContribs: new Set(),
+      currentBibtex: ''
+    };
+
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatAuthors(authors) {
+      return authors.map(name => {
+        const safe = escapeHtml(name);
+        if (name.startsWith('Songjun Han')) {
+          return `<span class="author-me">${safe}</span>`;
+        }
+        return safe;
+      }).join(', ');
+    }
+
+    function syncSeamPosition() {
+      const mainEl = document.getElementById('mainContentArea');
+      if (!mainEl) return;
+      const rect = mainEl.getBoundingClientRect();
+      if (rect && rect.left > 0) {
+        document.documentElement.style.setProperty('--seam-x', Math.round(rect.left) + 'px');
+      }
+    }
+
+    function applyTheme(theme) {
+      if (!['split', 'light', 'dark'].includes(theme)) theme = 'split';
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('sh_homepage_theme', theme); } catch (_) {}
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-theme-btn') === theme);
+      });
+      requestAnimationFrame(syncSeamPosition);
+    }
+
+    function setLang(lang, updateHash = true) {
+      if (!['zh', 'en'].includes(lang)) lang = 'zh';
+      state.lang = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      try { localStorage.setItem('sh_homepage_lang', lang); } catch (_) {}
+      if (updateHash) {
+        const targetHash = state.view === 'about' ? `#${lang}` : `#${lang}/${state.view}`;
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+      }
+      closeLangMenu();
+      renderAll();
+      requestAnimationFrame(syncSeamPosition);
+    }
+
+    function switchView(view, updateHash = true) {
+      if (!['about', 'publications', 'awards'].includes(view)) view = 'about';
+      state.view = view;
+      document.querySelectorAll('.view-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `view-${view}`);
+      });
+      document.querySelectorAll('[data-tab]').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-tab') === view);
+      });
+      if (updateHash) {
+        const targetHash = view === 'about' ? `#${state.lang}` : `#${state.lang}/${view}`;
+        if (window.location.hash !== targetHash) {
+          history.replaceState(null, '', targetHash);
+        }
+      }
+      requestAnimationFrame(syncSeamPosition);
+    }
+
+    function openPubFilter(filterId) {
+      state.pubFilter = filterId;
+      switchView('publications');
+      renderPublications();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPublicationCard(pub, prefix) {
+      const t = UI_STRINGS[state.lang];
+      const badges = pub.badges[state.lang];
+      const contribKey = `${prefix}:${pub.id}`;
+      const isOpen = state.expandedContribs.has(contribKey);
+      const encodedPdf = pub.pdf ? encodeURI(pub.pdf) : null;
+      const encodedCode = pub.code ? encodeURI(pub.code) : null;
+
+      return `
+        <article class="prism-card pub-card">
+          <div class="pub-card-inner">
+            <button type="button" class="pub-thumb-btn" onclick="openFigureModal('${pub.id}')" aria-label="Zoom figure for ${escapeHtml(pub.title)}">
+              <img src="${pub.preview}" alt="${escapeHtml(pub.title)}" loading="lazy">
+              <span class="pub-thumb-zoom" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </span>
+            </button>
+
+            <div class="pub-body">
+              <div class="badge-row">
+                ${badges.map(b => `<span class="pill-badge ${b.cls}">${escapeHtml(b.text)}</span>`).join('')}
+              </div>
+
+              <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
+              <p class="pub-authors">${formatAuthors(pub.authors)}</p>
+              <p class="pub-venue">${escapeHtml(pub.venueFull)}</p>
+              <p class="pub-summary">${escapeHtml(pub.summary[state.lang])}</p>
+
+              <div class="pub-actions">
+                <button type="button" class="action-chip ${isOpen ? 'active-toggle' : ''}" onclick="toggleContrib('${contribKey}')" aria-expanded="${isOpen ? 'true' : 'false'}">
+                  <span>${isOpen ? t.collapseContrib : t.expandContrib}</span>
+                </button>
+
+                <button type="button" class="action-chip" onclick="openBibtexModal('${pub.id}')">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                  <span>${t.btnBibtex}</span>
+                </button>
+
+                ${encodedPdf ? `
+                <a href="${encodedPdf}" target="_blank" rel="noopener noreferrer" class="action-chip action-chip-accent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                  <span>${t.btnPdf}</span>
+                </a>` : ''}
+
+                ${encodedCode ? `
+                <a href="${encodedCode}" download class="action-chip action-chip-accent">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                  <span>${t.btnCode}</span>
+                </a>` : ''}
+
+                ${pub.doi ? `
+                <a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="action-chip">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                  <span>${t.btnDoi}</span>
+                </a>` : ''}
+              </div>
+
+              <div class="prism-inset contrib-box ${isOpen ? 'open' : ''}">
+                <div class="contrib-heading">${t.contribHeading}</div>
+                <ul class="contrib-list">
+                  ${pub.contributions[state.lang].map(item => `<li>${escapeHtml(item)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleContrib(key) {
+      if (state.expandedContribs.has(key)) {
+        state.expandedContribs.delete(key);
+      } else {
+        state.expandedContribs.add(key);
+      }
+      renderSelectedPublications();
+      renderPublications();
+    }
+
+    function renderSelectedPublications() {
+      const container = document.getElementById('selectedPubList');
+      const selected = PUBLICATIONS.filter(p => p.selected);
+      container.innerHTML = selected.map(p => renderPublicationCard(p, 'sel')).join('');
+    }
+
+    function countByPubFilter(filterId) {
+      return PUBLICATIONS.filter(p => matchesPubFilter(p, filterId)).length;
+    }
+
+    function matchesPubFilter(pub, filterId) {
+      if (filterId === 'first') return pub.firstAuthor;
+      if (filterId === 'coauthor') return !pub.firstAuthor;
+      if (filterId === 'accepted') return pub.status === 'accepted';
+      if (filterId === 'pending') return pub.status !== 'accepted';
+      return true;
+    }
+
+    function renderPublications() {
+      const t = UI_STRINGS[state.lang];
+      const filterBar = document.getElementById('pubFilterBar');
+      filterBar.innerHTML = t.pubFilters.map(f => {
+        const count = countByPubFilter(f.id);
+        const active = state.pubFilter === f.id ? 'active' : '';
+        return `<button type="button" class="filter-btn ${active}" onclick="setPubFilter('${f.id}')">${escapeHtml(f.label)} (${count})</button>`;
+      }).join('');
+
+      const q = state.pubQuery.trim().toLowerCase();
+      const filtered = PUBLICATIONS.filter(p => {
+        if (!matchesPubFilter(p, state.pubFilter)) return false;
+        if (!q) return true;
+        const haystack = [
+          p.title,
+          p.authors.join(' '),
+          p.venueShort,
+          p.venueFull,
+          p.year,
+          p.summary.zh,
+          p.summary.en,
+          p.contributions.zh.join(' '),
+          p.contributions.en.join(' '),
+          p.badges.zh.map(b => b.text).join(' '),
+          p.badges.en.map(b => b.text).join(' ')
+        ].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const listEl = document.getElementById('pubFullList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="prism-inset empty-state">${escapeHtml(t.emptyPubs)}</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(p => renderPublicationCard(p, 'all')).join('');
+      }
+    }
+
+    function setPubFilter(filterId) {
+      state.pubFilter = filterId;
+      renderPublications();
+    }
+
+    function clearPubSearch() {
+      state.pubQuery = '';
+      const input = document.getElementById('pubSearchInput');
+      input.value = '';
+      document.getElementById('pubSearchClear').classList.remove('visible');
+      renderPublications();
+      input.focus();
+    }
+
+    function renderAwards() {
+      const t = UI_STRINGS[state.lang];
+      const filterBar = document.getElementById('awardFilterBar');
+      filterBar.innerHTML = t.awardFilters.map(f => {
+        const count = f.id === 'all' ? AWARDS.length : AWARDS.filter(a => a.level === f.id).length;
+        const active = state.awardFilter === f.id ? 'active' : '';
+        return `<button type="button" class="filter-btn ${active}" onclick="setAwardFilter('${f.id}')">${escapeHtml(f.label)} (${count})</button>`;
+      }).join('');
+
+      const filtered = state.awardFilter === 'all' ? AWARDS : AWARDS.filter(a => a.level === state.awardFilter);
+      document.getElementById('awardsList').innerHTML = filtered.map(a => `
+        <div class="award-row ${a.highlight}">
+          <div class="award-left">
+            <span class="award-year">${escapeHtml(a.year)}</span>
+            <div>
+              <div class="award-title">${escapeHtml(a.title[state.lang])}</div>
+              <div class="award-issuer">${escapeHtml(a.issuer[state.lang])}</div>
+            </div>
+          </div>
+          <span class="pill-badge ${a.badge.cls}">${escapeHtml(a.badge[state.lang])}</span>
+        </div>
+      `).join('');
+    }
+
+    function setAwardFilter(filterId) {
+      state.awardFilter = filterId;
+      renderAwards();
+    }
+
+    function renderAll() {
+      const t = UI_STRINGS[state.lang];
+      document.title = t.pageTitle;
+      document.getElementById('navBrandName').textContent = t.brandName;
+      document.getElementById('navBrandSub').textContent = t.brandSub;
+      document.getElementById('langCurrentLabel').textContent = t.langCurrent;
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        const key = btn.getAttribute('data-tab');
+        btn.textContent = t.tabs[key];
+      });
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        const key = btn.getAttribute('data-theme-btn');
+        btn.textContent = t.themes[key];
+      });
+      document.querySelectorAll('[data-lang-opt]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang-opt') === state.lang);
+      });
+
+      document.getElementById('profileName').textContent = t.profileName;
+      document.getElementById('profileAltName').textContent = t.profileAltName;
+      document.getElementById('profileRole').textContent = t.profileRole;
+      document.getElementById('profileInst').textContent = t.profileInst;
+      document.getElementById('profileLocation').textContent = t.profileLocation;
+      document.getElementById('profileAdvisor').textContent = t.profileAdvisor;
+      document.getElementById('copyEmailLabel').textContent = t.copyEmail;
+      document.getElementById('interestsHeading').textContent = t.interestsHeading;
+      document.getElementById('interestsList').innerHTML = t.interests.map(item =>
+        `<li><span class="interest-dot" aria-hidden="true"></span><span>${escapeHtml(item)}</span></li>`
+      ).join('');
+
+      document.getElementById('bioHeading').textContent = t.bioHeading;
+      document.getElementById('bioContactLink').textContent = t.bioContact;
+
+      const statsEl = document.getElementById('statsGrid');
+      statsEl.innerHTML = t.stats.map((s, idx) => `
+        <button type="button" class="prism-card stat-card" data-stat-idx="${idx}">
+          <span class="stat-num">${escapeHtml(s.num)}</span>
+          <span class="stat-label">${escapeHtml(s.label)}</span>
+          <span class="stat-sub">${escapeHtml(s.sub)}</span>
+        </button>
+      `).join('');
+      statsEl.querySelectorAll('[data-stat-idx]').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-stat-idx'));
+        btn.addEventListener('click', () => t.stats[idx].action());
+      });
+
+      document.getElementById('selectedPubHeading').textContent = t.selectedPubHeading;
+      document.getElementById('selectedPubSub').textContent = t.selectedPubSub;
+      document.getElementById('viewAllPubsBtn').textContent = t.viewAllPubs;
+      document.getElementById('pubPageHeading').textContent = t.pubPageHeading;
+      document.getElementById('pubPageSub').textContent = t.pubPageSub;
+      document.getElementById('pubSearchInput').placeholder = t.pubSearchPlaceholder;
+      document.getElementById('pubLegend').textContent = t.pubLegend;
+
+      document.getElementById('awardsPageHeading').textContent = t.awardsPageHeading;
+      document.getElementById('awardsPageSub').textContent = t.awardsPageSub;
+
+      document.getElementById('footerCopyright').textContent = t.footerCopyright;
+      document.getElementById('backToTopBtn').textContent = t.backToTop;
+      document.getElementById('bibtexCloseBtn').textContent = t.bibtexClose;
+      document.getElementById('bibtexCopyLabel').textContent = t.bibtexCopy;
+
+      renderSelectedPublications();
+      renderPublications();
+      renderAwards();
+    }
+
+    /* ================================================================
+       DROPDOWNS, MODALS & CLIPBOARD HELPERS
+    ================================================================ */
+    function toggleLangMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('langMenu');
+      const btn = document.getElementById('langMenuBtn');
+      const isOpen = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeLangMenu() {
+      const menu = document.getElementById('langMenu');
+      const btn = document.getElementById('langMenuBtn');
+      if (menu) menu.classList.remove('open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, kind) {
+      const t = UI_STRINGS[state.lang];
+      const msgMap = {
+        email: t.toastEmail,
+        bibtex: t.toastBibtex,
+        zh: t.toastLangZh,
+        en: t.toastLangEn
+      };
+      const successMsg = msgMap[kind] || t.toastEmail;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (_) {
+        showToast(UI_STRINGS[state.lang].toastCopyFail);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyLangUrl(lang) {
+      const base = window.location.href.split('#')[0];
+      copyText(`${base}#${lang}`, lang);
+      closeLangMenu();
+    }
+
+    function openBibtexModal(pubId) {
+      const pub = PUBLICATIONS.find(p => p.id === pubId);
+      if (!pub) return;
+      state.currentBibtex = pub.bibtex;
+      document.getElementById('bibtexModalTitle').textContent = `BibTeX · ${pub.venueShort} (${pub.year})`;
+      document.getElementById('bibtexContent').textContent = pub.bibtex;
+      document.getElementById('bibtexModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBibtexModal() {
+      document.getElementById('bibtexModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function copyCurrentBibtex() {
+      if (state.currentBibtex) copyText(state.currentBibtex, 'bibtex');
+    }
+
+    function openFigureModal(pubId) {
+      const pub = PUBLICATIONS.find(p => p.id === pubId);
+      if (!pub) return;
+      document.getElementById('figureModalTitle').textContent = pub.title;
+      const img = document.getElementById('figureModalImg');
+      img.src = pub.preview;
+      img.alt = pub.title;
+      document.getElementById('figureModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFigureModal() {
+      document.getElementById('figureModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ================================================================
+       HASH ROUTING & INITIALIZATION
+    ================================================================ */
+    function parseHash() {
+      const raw = window.location.hash.replace(/^#/, '').trim();
+      if (!raw) return;
+      const parts = raw.split('/').filter(Boolean);
+      if (parts[0] === 'zh' || parts[0] === 'en') {
+        state.lang = parts[0];
+        if (parts[1] && ['about', 'publications', 'awards'].includes(parts[1])) {
+          state.view = parts[1];
+        }
+      } else if (['about', 'publications', 'awards'].includes(parts[0])) {
+        state.view = parts[0];
+      }
+    }
+
+    function init() {
+      try {
+        const savedTheme = localStorage.getItem('sh_homepage_theme');
+        if (savedTheme && ['split', 'light', 'dark'].includes(savedTheme)) {
+          state.theme = savedTheme;
+        }
+        const savedLang = localStorage.getItem('sh_homepage_lang');
+        if (savedLang && ['zh', 'en'].includes(savedLang)) {
+          state.lang = savedLang;
+        }
+      } catch (_) {}
+
+      parseHash();
+      applyTheme(state.theme);
+      setLang(state.lang, false);
+      switchView(state.view, false);
+
+      const searchInput = document.getElementById('pubSearchInput');
+      const clearBtn = document.getElementById('pubSearchClear');
+      searchInput.addEventListener('input', e => {
+        state.pubQuery = e.target.value;
+        clearBtn.classList.toggle('visible', state.pubQuery.length > 0);
+        renderPublications();
+      });
+
+      window.addEventListener('scroll', () => {
+        document.getElementById('topHeader').classList.toggle('scrolled', window.scrollY > 8);
+      }, { passive: true });
+
+      window.addEventListener('resize', syncSeamPosition);
+      window.addEventListener('hashchange', () => {
+        parseHash();
+        setLang(state.lang, false);
+        switchView(state.view, false);
+      });
+
+      document.addEventListener('click', e => {
+        const wrapper = document.getElementById('langDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) closeLangMenu();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeBibtexModal();
+          closeFigureModal();
+          closeLangMenu();
+        }
+      });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => syncSeamPosition());
+        const mainEl = document.getElementById('mainContentArea');
+        if (mainEl) ro.observe(mainEl);
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncSeamPosition);
+      }
+      requestAnimationFrame(syncSeamPosition);
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
